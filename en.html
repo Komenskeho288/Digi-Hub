@@ -133,7 +133,7 @@ footer p{margin:6px 0;font-size:15px}
   <div class="bar">
     <label for="q" class="note" style="flex-basis:100%">Search</label>
     <input id="q" type="search" placeholder="e.g. quiz, video, reading level, music">
-    <select id="who" aria-label="Who is it for"><option value="">Everyone</option><option value="T">Teachers</option><option value="S">Students</option></select>
+    <select id="who" aria-label="Who is it for"><option value="">Everyone</option><option value="T">Teachers</option><option value="S">Students</option><option value="B">Teachers and students</option></select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Category"></div>
   <p class="key"><span class="tag t">Teachers</span> for preparing lessons <span class="tag s">Students</span> suitable for pupils, within the age limit</p>
@@ -282,7 +282,7 @@ $("#nTools").textContent=T.length;$("#nCats").textContent=cats.length;$("#nNew")
 function chips(){$("#chips").innerHTML=[["","All"],["__new","Built for schools"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==""?!sel.size&&!sch:v=="__new"?sch:sel.has(v)}"${cats.includes(v)?` style="${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
 function draw(){
   const q=$("#q").value.trim().toLowerCase(),w=$("#who").value;
-  const r=T.filter(t=>(!sel.size||sel.has(t[1]))&&(!sch||t[8])&&(!w||t[4]==w||t[4]=="B")&&(!q||t.join(" ").toLowerCase().includes(q)));
+  const r=T.filter(t=>(!sel.size||sel.has(t[1]))&&(!sch||t[8])&&(!w||(w=="B"?t[4]=="B":t[4]==w||t[4]=="B"))&&(!q||t.join(" ").toLowerCase().includes(q)));
   $("#count").textContent=r.length+(r.length==1?" tool":" tools");
   $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
   <div class="tags">${t[8]?`<span class="tag new">Built for schools</span>`:""}${t[4]!="S"?`<span class="tag t">Teachers</span>`:""}${t[4]!="T"?`<span class="tag s">Students</span>`:""}${t[5]?`<span class="tag">${esc(t[5])}</span>`:""}${t[6]=="ok"?(t[7]?`<span class="tag ok">${esc(t[7])}</span>`:""):`<span class="tag warn">${esc(t[7])}</span>`}</div>
