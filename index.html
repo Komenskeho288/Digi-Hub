@@ -29,6 +29,8 @@ header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10p
 .logo{display:flex;align-items:center;gap:10px;font:900 20px Nunito,sans-serif;color:inherit;text-decoration:none;margin-right:auto}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{color:inherit;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
+[hidden]{display:none!important}
+nav a[aria-current]{background:color-mix(in srgb,var(--sunink) 16%,transparent)}
 nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--sunink) 12%,transparent)}
 .hero{background:var(--sun);color:var(--sunink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -95,7 +97,7 @@ footer p{margin:6px 0;font-size:15px}
   <nav aria-label="Hlavní menu"><a href="#tools">Nástroje</a><a href="#safe">Bezpečně s AI</a><a href="#teachers">Jak začít</a><a href="#about">O webu</a><a href="en.html" lang="en">English</a><a href="index.html" lang="cs">Česky</a></nav>
 </div></header>
 
-<section class="hero band" id="top"><div class="wrap">
+<section class="hero band" id="top" data-view="home"><div class="wrap">
   <div>
     <h1>AI nástroje pro učení a výuku</h1>
     <p>Ověřený přehled nástrojů generativní umělé inteligence, se kterými mohou učitelé a žáci psát, kreslit, tvořit videa a hudbu, sestavovat kvízy a připravovat hodiny.</p>
@@ -136,7 +138,7 @@ footer p{margin:6px 0;font-size:15px}
   </svg>
 </div></section>
 
-<section class="tools band" id="tools"><div class="wrap">
+<section class="tools band" id="tools" data-view="home"><div class="wrap">
   <h2>Najděte si nástroj</h2>
   <div class="tabs" id="tabs" role="group" aria-label="Sekce"><button type="button" data-t="ai" aria-pressed="true">AI nástroje</button><button type="button" data-t="apps" aria-pressed="false">Šikovné aplikace</button></div>
   <p class="lead">Hledejte podle názvu nebo činnosti, nebo vyberte jednu či více kategorií. Modré štítky označují nástroje pro učitele, oranžové nástroje vhodné pro žáky. Věk na štítku je minimální věk žáka (případně se souhlasem rodičů) podle podmínek daného nástroje.</p>
@@ -151,7 +153,7 @@ footer p{margin:6px 0;font-size:15px}
   <p class="note">Ověřeno v prosinci 2026. Limity verzí zdarma se často mění, před plánováním hodiny si je ověřte na stránce nástroje.</p>
 </div></section>
 
-<section class="safe band" id="safe"><div class="wrap">
+<section class="safe band" id="safe" data-view="safe" hidden><div class="wrap">
   <h2>Bezpečně s AI ve škole</h2>
   <p class="lead">AI je pomocník, ne zdroj pravdy. Tato čtyři pravidla platí ve všech předmětech.</p>
   <div class="rules">
@@ -162,7 +164,7 @@ footer p{margin:6px 0;font-size:15px}
   </div>
 </div></section>
 
-<section class="band" id="teachers"><div class="wrap">
+<section class="band" id="teachers" data-view="teachers" hidden><div class="wrap">
   <h2>Pro učitele: jak začít</h2>
   <p class="lead">Nemusíte znát všechny nástroje. Začněte jedním a další přidávejte, až budete vy i třída připravení.</p>
   <div class="steps">
@@ -294,6 +296,9 @@ let who="";
 $("#who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;who=who==b.dataset.w?"":b.dataset.w;for(const x of $("#who").querySelectorAll("button"))x.setAttribute("aria-pressed",x.dataset.w==who);draw()});
 $("#q").addEventListener("input",draw);
 chips();draw();
+const V={"":"home",top:"home",tools:"home",safe:"safe",teachers:"teachers"};
+function route(){const h=location.hash.slice(1);if(h=="about")return;const v=V[h]??"home";for(const e of document.querySelectorAll("[data-view]"))e.hidden=e.dataset.view!=v;for(const a of document.querySelectorAll("nav a"))a.toggleAttribute("aria-current",a.getAttribute("href").startsWith("#")&&V[a.getAttribute("href").slice(1)]==v);if(h=="tools")$("#tools").scrollIntoView();else scrollTo(0,0)}
+addEventListener("hashchange",route);route();
 }
 </script>
 </body>
