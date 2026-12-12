@@ -85,8 +85,8 @@ footer p{margin:6px 0;font-size:15px}
 <section class="hero band" id="top"><div class="wrap">
   <div>
     <h1>AI tools for learning and teaching</h1>
-    <p>A checked list of generative AI tools our teachers and students can use to write, draw, make videos and music, build quizzes and plan lessons. Each tool says who it suits, what is free and whether it still works.</p>
-    <div class="stats"><div><b id="nTools">0</b><span>tools listed</span></div><div><b id="nCats">0</b><span>categories</span></div><div><b id="nClosed">0</b><span>closed or changed</span></div></div>
+    <p>A checked list of generative AI tools our teachers and students can use to write, draw, make videos and music, build quizzes and plan lessons. Each tool says who it suits, how old students must be and what is free.</p>
+    <div class="stats"><div><b id="nTools">0</b><span>tools listed</span></div><div><b id="nCats">0</b><span>categories</span></div><div><b id="nNew">0</b><span>built for schools</span></div></div>
     <a class="cta" href="#tools">Find a tool</a>
   </div>
   <svg viewBox="0 0 520 400" role="img" aria-label="A school desk with a laptop showing a chat, a stack of books, a pencil and AI-made pictures and music floating above">
@@ -114,13 +114,12 @@ footer p{margin:6px 0;font-size:15px}
     <label for="q" class="note" style="flex-basis:100%">Search</label>
     <input id="q" type="search" placeholder="e.g. quiz, video, reading level, music">
     <select id="who" aria-label="Who is it for"><option value="">Everyone</option><option value="T">Teachers</option><option value="S">Students</option></select>
-    <select id="st" aria-label="Status"><option value="live">Working tools</option><option value="">All, including closed</option></select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Category"></div>
   <p class="key"><span class="tag t">Teachers</span> for preparing lessons <span class="tag s">Students</span> suitable for pupils, within the age limit</p>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
-  <p class="note">Status checked in December 2026. Free limits change often, so check the tool's own page before planning a lesson around it.</p>
+  <p class="note">Checked in December 2026. Free limits change often, so check the tool's own page before planning a lesson around it.</p>
 </div></section>
 
 <section class="safe band" id="safe"><div class="wrap">
@@ -165,8 +164,7 @@ const T=[
 ["Humata","Chatbots","https://www.humata.ai","Ask questions about your own PDF files.","T","18+","ok","Free plan"],
 ["Explainpaper","Chatbots","https://www.explainpaper.com","Highlight a hard passage in a paper and get it explained simply.","T","","ok",""],
 ["Mizou","Chatbots","https://mizou.com","Teachers build chatbots for a lesson; students join by link without an account.","B","Teacher-led","ok","Free plan"],
-["Character.AI","Chatbots","https://character.ai","Chat with invented characters. Not suitable for pupils: open chats are adult-only.","T","18+","changed","Not for students"],
-["HuggingChat","Chatbots","https://huggingface.co/chat","Open-source chatbots and custom assistants.","T","","changed","Marked discontinued in the original list"],
+["Character.AI","Chatbots","https://character.ai","Chat with invented characters. Not suitable for pupils: open chats are adult-only.","T","18+","warn","Not for students"],
 
 ["Canva Magic Write","Text","https://www.canva.com","Writes and rewrites text inside Canva designs. Canva for Education is free for teachers.","B","Teacher-led","ok","Free for schools"],
 ["Fireflies","Text","https://fireflies.ai","Records, transcribes and summarises meetings.","T","18+","ok","Free plan"],
@@ -185,7 +183,6 @@ const T=[
 ["Midjourney","Images","https://www.midjourney.com","High-quality artistic images.","T","13+","ok","Paid only"],
 ["Padlet","Images","https://padlet.com","Collaborative boards with a built-in image generator.","B","Teacher-led","ok","Free plan"],
 ["Scribble Diffusion","Images","https://scribblediffusion.com","Turns a rough sketch into a finished picture.","B","","ok","Free"],
-["Urania.AI","Images","","Prompt-writing helper.","T","","closed","Discontinued"],
 
 ["Synthesia","Video","https://www.synthesia.io","Explainer videos with an AI presenter from a script.","T","18+","ok","Free plan"],
 ["HeyGen","Video","https://www.heygen.com","Avatar videos and video translation with lip-sync.","T","18+","ok","Free plan"],
@@ -212,7 +209,6 @@ const T=[
 
 ["Gamma","Presentations","https://gamma.app","Presentations, documents and simple websites from a prompt.","B","13+","ok","Free credits"],
 ["Canva Magic Design","Presentations","https://www.canva.com","Presentation from a short description.","B","Teacher-led","ok","Free for schools"],
-["Tome","Presentations","","Presentation maker.","T","","closed","Closed its slides product in 2025; use Gamma or Canva"],
 ["Napkin","Presentations","https://www.napkin.ai","Turns text into diagrams and infographics.","B","13+","ok","Free plan"],
 
 ["Suno","Music & audio","https://suno.com","Full songs with lyrics from a description.","B","13+","ok","Free daily credits"],
@@ -220,8 +216,7 @@ const T=[
 ["Soundraw","Music & audio","https://soundraw.io","Royalty-free background music by mood and length.","B","","ok","Free to try"],
 ["Beatoven","Music & audio","https://www.beatoven.ai","Background music matched to mood, for videos and podcasts.","B","","ok","Free plan"],
 ["ElevenLabs","Music & audio","https://elevenlabs.io","Natural text to speech in many languages.","T","18+","ok","Free plan"],
-["Coqui","Music & audio","","Voice cloning and text to speech.","T","","closed","Company closed in early 2024"],
-["FakeYou","Music & audio","https://fakeyou.com","Voices imitating famous people. Useful only to discuss deepfakes.","T","18+","ok","Discuss, do not use with pupils"],
+["FakeYou","Music & audio","https://fakeyou.com","Voices imitating famous people. Useful only to discuss deepfakes.","T","18+","warn","Discuss, do not use with pupils"],
 
 ["Microsoft Translator","Translation","https://translator.microsoft.com","Live translated conversations, useful for parents' meetings.","B","","ok","Free"],
 ["Canva Translate","Translation","https://www.canva.com","Translates whole designs.","B","Teacher-led","ok","Free for schools"],
@@ -229,12 +224,11 @@ const T=[
 ["Gemini Storybook","Stories & games","https://gemini.google.com","Illustrated, read-aloud stories from a prompt.","B","13+","ok","Free"],
 ["LTX Studio","Stories & games","https://ltx.studio","Turns a script into film scenes.","T","18+","ok","Free plan"],
 ["Ludo","Stories & games","https://ludo.ai","Game ideas and images from keywords.","T","","ok","Free plan"],
-["AI Dungeon","Stories & games","https://aidungeon.com","Text adventure written with AI. Content can be mature.","T","18+","ok","Not for younger pupils"],
+["AI Dungeon","Stories & games","https://aidungeon.com","Text adventure written with AI. Content can be mature.","T","18+","warn","Not for younger pupils"],
 
 ["Blockade Labs Skybox","3D & 360","https://skybox.blockadelabs.com","360° scenes from a prompt for virtual field trips.","B","13+","ok","Free plan"],
-["Immersity AI","3D & 360","https://www.immersity.ai","Turns 2D photos into moving 3D images. Formerly LeiaPix.","B","13+","changed","Renamed from LeiaPix"],
+["Immersity AI","3D & 360","https://www.immersity.ai","Turns 2D photos into moving 3D images.","B","13+","ok","Free plan"],
 ["Krikey","3D & 360","https://www.krikey.ai","3D avatar animations.","B","13+","ok","Free plan"],
-["ToonMe","3D & 360","","Turns photos into cartoons.","S","","changed","No longer on the web; app only"],
 
 ["GitHub Copilot","Code","https://github.com/features/copilot","Coding suggestions inside the editor. Free for verified students and teachers.","B","13+","ok","Free for education"],
 ["Khroma","For fun","https://www.khroma.co","Learns which colours you like and builds palettes.","B","","ok","Free"],
@@ -260,18 +254,18 @@ const cats=[...new Set(T.map(t=>t[1]))];
 let cat="";
 try{cat=localStorage.getItem("aicat")||""}catch(e){}
 if(cat&&cat!="__new"&&!cats.includes(cat))cat="";
-$("#nTools").textContent=T.length;$("#nCats").textContent=cats.length;$("#nClosed").textContent=T.filter(t=>t[6]!="ok").length;
+$("#nTools").textContent=T.length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
 function chips(){$("#chips").innerHTML=[["","All"],["__new","Built for schools"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==cat}">${esc(l)}</button>`).join("")}
 function draw(){
-  const q=$("#q").value.trim().toLowerCase(),w=$("#who").value,st=$("#st").value;
-  const r=T.filter(t=>(!cat||(cat=="__new"?t[8]:t[1]==cat))&&(!w||t[4]==w||t[4]=="B")&&(!st||t[6]!="closed")&&(!q||t.join(" ").toLowerCase().includes(q)));
+  const q=$("#q").value.trim().toLowerCase(),w=$("#who").value;
+  const r=T.filter(t=>(!cat||(cat=="__new"?t[8]:t[1]==cat))&&(!w||t[4]==w||t[4]=="B")&&(!q||t.join(" ").toLowerCase().includes(q)));
   $("#count").textContent=r.length+(r.length==1?" tool":" tools");
   $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
   <div class="tags">${t[8]?`<span class="tag new">Built for schools</span>`:""}${t[4]!="S"?`<span class="tag t">Teachers</span>`:""}${t[4]!="T"?`<span class="tag s">Students</span>`:""}${t[5]?`<span class="tag">${esc(t[5])}</span>`:""}${t[6]=="ok"?(t[7]?`<span class="tag ok">${esc(t[7])}</span>`:""):`<span class="tag warn">${esc(t[7])}</span>`}</div>
   ${t[2]?`<a class="go" href="${esc(t[2])}" target="_blank" rel="noopener">Open ${esc(t[0])} ↗</a>`:""}</article>`).join("")||"<p>No tool matches. Try another word or category.</p>";
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;try{localStorage.setItem("aicat",cat)}catch(x){}chips();draw()});
-["#q","#who","#st"].forEach(s=>$(s).addEventListener("input",draw));
+["#q","#who"].forEach(s=>$(s).addEventListener("input",draw));
 chips();draw();
 }
 </script>
