@@ -46,6 +46,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chips button{font:700 15px "Nunito Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[style][aria-pressed=true]{background:hsl(var(--h) 60% 32%);border-color:hsl(var(--h) 60% 32%);color:#fff}
 .count{color:var(--mute);font-size:15px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
@@ -59,7 +60,10 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .tag.new{background:var(--sun);color:var(--sunink)}
 .tag.ok{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
 .card a.go{font-weight:800;text-decoration:none}
-.card .cat{font-size:13px;color:var(--mute);font-weight:700}
+.cat{align-self:flex-start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:light-dark(hsl(var(--h) 75% 90%),hsl(var(--h) 35% 22%));color:light-dark(hsl(var(--h) 65% 26%),hsl(var(--h) 75% 80%))}
+.card{border-color:light-dark(hsl(var(--h) 50% 82%),hsl(var(--h) 25% 30%))}
+.chips button[data-c]:not([data-c=""]):not([data-c="__new"]){border-color:hsl(var(--h) 55% 60%)}
+.chips button i{display:inline-block;width:12px;height:12px;border-radius:50%;background:hsl(var(--h) 60% 50%);margin-right:7px;vertical-align:-1px}
 .safe{background:var(--soft)}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:22px}
 .rules div{background:var(--card);border-radius:16px;padding:20px;border:2px solid var(--line)}
@@ -257,16 +261,18 @@ const T=[
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const cats=[...new Set(T.map(t=>t[1]))];
+const HUE={"Chatbots":265,"AI tutors":290,"Teacher assistants":325,"Text":345,"Adaptations":0,"Images":40,"Video":55,"Lesson planning":95,"Quizzes":130,"Assessment":155,"Presentations":175,"Music & audio":190,"Translation":205,"Stories & games":245,"3D & 360":310,"Code":160,"For fun":75};
+const hu=c=>HUE[c]??200;
 let cat="";
 try{cat=localStorage.getItem("aicat")||""}catch(e){}
 if(cat&&cat!="__new"&&!cats.includes(cat))cat="";
 $("#nTools").textContent=T.length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
-function chips(){$("#chips").innerHTML=[["","All"],["__new","Built for schools"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==cat}">${esc(l)}</button>`).join("")}
+function chips(){$("#chips").innerHTML=[["","All"],["__new","Built for schools"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==cat}"${cats.includes(v)?` style="--h:${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
 function draw(){
   const q=$("#q").value.trim().toLowerCase(),w=$("#who").value;
   const r=T.filter(t=>(!cat||(cat=="__new"?t[8]:t[1]==cat))&&(!w||t[4]==w||t[4]=="B")&&(!q||t.join(" ").toLowerCase().includes(q)));
   $("#count").textContent=r.length+(r.length==1?" tool":" tools");
-  $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
+  $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="--h:${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
   <div class="tags">${t[8]?`<span class="tag new">Built for schools</span>`:""}${t[4]!="S"?`<span class="tag t">Teachers</span>`:""}${t[4]!="T"?`<span class="tag s">Students</span>`:""}${t[5]?`<span class="tag">${esc(t[5])}</span>`:""}${t[6]=="ok"?(t[7]?`<span class="tag ok">${esc(t[7])}</span>`:""):`<span class="tag warn">${esc(t[7])}</span>`}</div>
   ${t[2]?`<a class="go" href="${esc(t[2])}" target="_blank" rel="noopener">Open ${esc(t[0])} ↗</a>`:""}</article>`).join("")||"<p>No tool matches. Try another word or category.</p>";
 }
