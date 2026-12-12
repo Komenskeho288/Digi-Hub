@@ -59,6 +59,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft)}
 .tag.warn{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
 .tag.t{background:#1f4fd1;color:#fff}.tag.s{background:#e0561b;color:#fff}
+.who{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.who span{font-weight:800;margin-right:4px}
+.who button{font:700 15px "Nunito Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.who .t{border-color:#1f4fd1}.who .s{border-color:#e0561b}.who .b{border-color:#1f4fd1 #e0561b #e0561b #1f4fd1}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.who .t[aria-pressed=true]{background:#1f4fd1;border-color:#1f4fd1;color:#fff}.who .s[aria-pressed=true]{background:#e0561b;border-color:#e0561b;color:#fff}.who .b[aria-pressed=true]{background:linear-gradient(90deg,#1f4fd1 50%,#e0561b 50%);border-color:transparent;color:#fff}
 .key{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:15px;margin:0 0 14px}
 .tag.new{background:var(--sun);color:var(--sunink)}
 .tag.ok{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
@@ -137,10 +143,9 @@ footer p{margin:6px 0;font-size:15px}
   <div class="bar">
     <label for="q" class="note" style="flex-basis:100%">Search</label>
     <input id="q" type="search" placeholder="e.g. quiz, video, reading level, music">
-    <select id="who" aria-label="Who is it for"><option value="">Everyone</option><option value="T">Teachers</option><option value="S">Students</option><option value="B">Teachers and students</option></select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Category"></div>
-  <p class="key"><span class="tag t">Teachers</span> for preparing lessons <span class="tag s">Students</span> suitable for pupils, within the age limit</p>
+  <div class="who" id="who" role="group" aria-label="Who is it for"><span>Who is it for:</span><button type="button" data-w="" aria-pressed="true">Everyone</button><button type="button" class="t" data-w="T" aria-pressed="false">Teachers</button><button type="button" class="s" data-w="S" aria-pressed="false">Students</button><button type="button" class="b" data-w="B" aria-pressed="false">Teachers and students</button></div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
   <p class="note">Checked in December 2026. Free limits change often, so check the tool's own page before planning a lesson around it.</p>
@@ -290,7 +295,7 @@ const save=()=>{try{localStorage.setItem("aicat2",JSON.stringify({c:[...sel],s:s
 $("#nTools").textContent=T.filter(t=>t[9]!="apps").length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
 function chips(){cats=catsOf();$("#chips").innerHTML=[["","All"],...(tab=="ai"?[["__new","Built for schools"]]:[]),...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==""?!sel.size&&!sch:v=="__new"?sch:sel.has(v)}"${cats.includes(v)?` style="${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
 function draw(){
-  const q=$("#q").value.trim().toLowerCase(),w=$("#who").value;
+  const q=$("#q").value.trim().toLowerCase(),w=who;
   const r=T.filter(t=>inTab(t)&&(!sel.size||sel.has(t[1]))&&(!sch||t[8])&&(!w||(w=="B"?t[4]=="B":t[4]==w||t[4]=="B"))&&(!q||t.join(" ").toLowerCase().includes(q)));
   $("#count").textContent=r.length+(r.length==1?" tool":" tools");
   $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
@@ -299,7 +304,9 @@ function draw(){
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;if(!c){sel.clear();sch=false}else if(c=="__new")sch=!sch;else sel.has(c)?sel.delete(c):sel.add(c);save();chips();draw()});
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;sel.clear();sch=false;save();for(const x of $("#tabs").children)x.setAttribute("aria-pressed",x==b);chips();draw()});
-["#q","#who"].forEach(s=>$(s).addEventListener("input",draw));
+let who="";
+$("#who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;who=b.dataset.w;for(const x of $("#who").querySelectorAll("button"))x.setAttribute("aria-pressed",x==b);draw()});
+$("#q").addEventListener("input",draw);
 chips();draw();
 }
 </script>
