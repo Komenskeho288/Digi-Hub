@@ -43,6 +43,9 @@ nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--sunink) 12%,t
 input,select{font:inherit;font-size:16px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:46px}
 input{flex:1 1 260px}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.tabs button{font:800 17px Nunito,sans-serif;border:0;border-bottom:4px solid transparent;background:none;color:var(--mute);padding:10px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chips button{font:700 15px "Nunito Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -82,7 +85,7 @@ footer p{margin:6px 0;font-size:15px}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="6" width="30" height="22" rx="5" fill="currentColor"/><path d="M9 17h16M9 22h10" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#d7381f"/></svg><span id="school">AI hub Komenského 288</span></a>
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="6" width="30" height="22" rx="5" fill="currentColor"/><path d="M9 17h16M9 22h10" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#d7381f"/></svg><span id="school">Digi Hub Komenského 288</span></a>
   <nav aria-label="Hlavní menu"><a href="#tools">Nástroje</a><a href="#safe">Bezpečně s AI</a><a href="#teachers">Pro učitele</a><a href="#about">O webu</a><a href="en.html" lang="en">English</a><a href="index.html" lang="cs">Česky</a></nav>
 </div></header>
 
@@ -129,6 +132,7 @@ footer p{margin:6px 0;font-size:15px}
 
 <section class="tools band" id="tools"><div class="wrap">
   <h2>Najděte si nástroj</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Sekce"><button type="button" data-t="ai" aria-pressed="true">AI nástroje</button><button type="button" data-t="apps" aria-pressed="false">Šikovné aplikace</button></div>
   <p class="lead">Hledejte podle názvu nebo činnosti, nebo vyberte jednu či více kategorií. Modré štítky označují nástroje pro učitele, oranžové nástroje vhodné pro žáky. Věk na štítku je minimální věk žáka (případně se souhlasem rodičů) podle podmínek daného nástroje.</p>
   <div class="bar">
     <label for="q" class="note" style="flex-basis:100%">Hledat</label>
@@ -167,7 +171,7 @@ footer p{margin:6px 0;font-size:15px}
 </div></section>
 
 <footer class="band" id="about"><div class="wrap">
-  <div><h3 id="fschool">AI hub Komenského 288</h3><p>Spravují učitelé školy. Tipy na další nástroje vítáme.</p></div>
+  <div><h3 id="fschool">Digi Hub Komenského 288</h3><p>Spravují učitelé školy. Tipy na další nástroje vítáme.</p></div>
   <div><h3>Zdroj</h3><p>Výběr nástrojů vychází z přehledu <a href="https://view.genially.com/63ec8abdc804dc0018561bbe">Generative AI in education</a> od Arjany Blažić a Barta Verswijvela. Popisy jsme pro naši školu napsali nově a ověřili.</p></div>
   <div><h3>Upozornění</h3><p>Odkazy vedou na weby třetích stran. Škola neodpovídá za jejich obsah ani podmínky. Před zakládáním účtů žákům si přečtěte zásady ochrany osobních údajů daného nástroje.</p></div>
 </div></footer>
@@ -255,28 +259,32 @@ const T=[
 ["Wayground (dříve Quizizz)", "Kvízy", "https://wayground.com", "S pomocí AI vytvoří kvízy a lekce z tématu, souboru nebo videa, do hodiny i za domácí úkol.", "B", "s učitelem", "ok", "Verze zdarma", 1],
 ["Kahoot! AI", "Kvízy", "https://kahoot.com", "Vytvoří kvíz Kahoot z tématu, PDF nebo webové stránky.", "B", "s učitelem", "ok", "Verze zdarma", 1],
 ["Code.org – lekce o AI", "Programování", "https://code.org", "Lekce zdarma o tom, jak AI funguje a jak ji používat zodpovědně.", "S", "", "ok", "Zdarma", 1],
-["Avachara", "Avatary", "https://avachara.com", "Jednoduchý tvůrce kreslených avatarů: postavu složíte z hotových částí (vlasy, oči, oblečení). Bez AI.", "B", "", "ok", "Zdarma, bez registrace", 0],
-["ChatterPix Kids", "Avatary", "https://apps.apple.com/app/id734046126", "Aplikace, ve které promluví jakákoli fotka: nakreslíte pusu a nahrajete hlas. Pro mladší děti. Bez AI.", "S", "4+", "ok", "Zdarma, aplikace pro iPad a iPhone", 0]
+["Avachara", "Avatary", "https://avachara.com", "Jednoduchý tvůrce kreslených avatarů: postavu složíte z hotových částí (vlasy, oči, oblečení).", "B", "", "ok", "Zdarma, bez registrace", 0, "apps"],
+["ChatterPix Kids", "Avatary", "https://apps.apple.com/app/id734046126", "Aplikace, ve které promluví jakákoli fotka: nakreslíte pusu a nahrajete hlas. Pro mladší děti.", "S", "4+", "ok", "Zdarma, aplikace pro iPad a iPhone", 0, "apps"]
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 T.sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));
-const cats=[...new Set(T.map(t=>t[1]))].sort((a,b)=>a.localeCompare(b,"cs"));
+let tab="ai";
+const inTab=t=>(t[9]=="apps")==(tab=="apps");
+const catsOf=()=>[...new Set(T.filter(inTab).map(t=>t[1]))].sort((a,b)=>a.localeCompare(b,"cs"));
+let cats=catsOf();
 const COL={"Avatary": ["#2f4f4f", "#fff"], "Chatboti": ["#911eb4", "#fff"], "AI tutoři": ["#f032e6", "#fff"], "Asistenti učitele": ["#dcbeff", "#111"], "Text": ["#000075", "#fff"], "Úpravy textů": ["#42d4f4", "#111"], "Obrázky": ["#e6194b", "#fff"], "Video": ["#800000", "#fff"], "Příprava hodin": ["#3cb44b", "#fff"], "Kvízy": ["#ffe119", "#111"], "Hodnocení a zpětná vazba": ["#9a6324", "#fff"], "Prezentace": ["#469990", "#fff"], "Hudba a zvuk": ["#fabed4", "#111"], "Překlady": ["#bfef45", "#111"], "Příběhy a hry": ["#ffd8b1", "#111"], "3D a 360°": ["#808000", "#fff"], "Programování": ["#a9a9a9", "#111"], "Pro zábavu": ["#aaffc3", "#111"]};
 const hu=c=>{const k=COL[c]||["#777","#fff"];return `--c:${k[0]};--f:${k[1]}`};
 let sel=new Set(),sch=false;
 try{const v=JSON.parse(localStorage.getItem("aicat-cs2")||"{}");(v.c||[]).forEach(c=>cats.includes(c)&&sel.add(c));sch=!!v.s}catch(e){}
 const save=()=>{try{localStorage.setItem("aicat-cs2",JSON.stringify({c:[...sel],s:sch}))}catch(x){}};
-$("#nTools").textContent=T.length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
-function chips(){$("#chips").innerHTML=[["","Vše"],["__new","Přímo pro školy"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==""?!sel.size&&!sch:v=="__new"?sch:sel.has(v)}"${cats.includes(v)?` style="${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
+$("#nTools").textContent=T.filter(t=>t[9]!="apps").length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
+function chips(){cats=catsOf();$("#chips").innerHTML=[["","Vše"],...(tab=="ai"?[["__new","Přímo pro školy"]]:[]),...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==""?!sel.size&&!sch:v=="__new"?sch:sel.has(v)}"${cats.includes(v)?` style="${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
 function draw(){
   const q=$("#q").value.trim().toLowerCase(),w=$("#who").value;
-  const r=T.filter(t=>(!sel.size||sel.has(t[1]))&&(!sch||t[8])&&(!w||(w=="B"?t[4]=="B":t[4]==w||t[4]=="B"))&&(!q||t.join(" ").toLowerCase().includes(q)));
+  const r=T.filter(t=>inTab(t)&&(!sel.size||sel.has(t[1]))&&(!sch||t[8])&&(!w||(w=="B"?t[4]=="B":t[4]==w||t[4]=="B"))&&(!q||t.join(" ").toLowerCase().includes(q)));
   $("#count").textContent=r.length+(r.length==1?" nástroj":r.length>1&&r.length<5?" nástroje":" nástrojů");
   $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
   <div class="tags">${t[8]?`<span class="tag new">Pro školy</span>`:""}${t[4]!="S"?`<span class="tag t">Učitelé</span>`:""}${t[4]!="T"?`<span class="tag s">Žáci</span>`:""}${t[5]?`<span class="tag">${esc(t[5])}</span>`:""}${t[6]=="ok"?(t[7]?`<span class="tag ok">${esc(t[7])}</span>`:""):`<span class="tag warn">${esc(t[7])}</span>`}</div>
   ${t[2]?`<a class="go" href="${esc(t[2])}" target="_blank" rel="noopener">Otevřít ${esc(t[0])} ↗</a>`:""}</article>`).join("")||"<p>Nic nenalezeno. Zkuste jiné slovo nebo kategorii.</p>";
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;if(!c){sel.clear();sch=false}else if(c=="__new")sch=!sch;else sel.has(c)?sel.delete(c):sel.add(c);save();chips();draw()});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;sel.clear();sch=false;save();for(const x of $("#tabs").children)x.setAttribute("aria-pressed",x==b);chips();draw()});
 ["#q","#who"].forEach(s=>$(s).addEventListener("input",draw));
 chips();draw();
 }

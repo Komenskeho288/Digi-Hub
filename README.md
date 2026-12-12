@@ -1,4 +1,4 @@
-# AI tools for school – ZŠ Komenského 288
+# Digi Hub Komenského 288
 
 A searchable list of AI tools for teaching and learning, with age limits, free plans and safety rules.
 

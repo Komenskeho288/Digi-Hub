@@ -43,6 +43,9 @@ nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--sunink) 12%,t
 input,select{font:inherit;font-size:16px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:46px}
 input{flex:1 1 260px}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.tabs button{font:800 17px Nunito,sans-serif;border:0;border-bottom:4px solid transparent;background:none;color:var(--mute);padding:10px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chips button{font:700 15px "Nunito Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -82,7 +85,7 @@ footer p{margin:6px 0;font-size:15px}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="6" width="30" height="22" rx="5" fill="currentColor"/><path d="M9 17h16M9 22h10" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#d7381f"/></svg><span id="school">Komenskeho 288 AI hub</span></a>
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="6" width="30" height="22" rx="5" fill="currentColor"/><path d="M9 17h16M9 22h10" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#d7381f"/></svg><span id="school">Komenskeho 288 Digi Hub</span></a>
   <nav aria-label="Main"><a href="#tools">Tools</a><a href="#safe">Using AI safely</a><a href="#teachers">For teachers</a><a href="#about">About</a><a href="index.html" lang="cs">Česky</a></nav>
 </div></header>
 
@@ -129,6 +132,7 @@ footer p{margin:6px 0;font-size:15px}
 
 <section class="tools band" id="tools"><div class="wrap">
   <h2>Find a tool</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Section"><button type="button" data-t="ai" aria-pressed="true">AI tools</button><button type="button" data-t="apps" aria-pressed="false">Handy apps</button></div>
   <p class="lead">Search by name or task, or pick one or more categories. Blue tags mark tools for teachers and orange tags mark tools suitable for students. Tools marked with an age need a student to be at least that old, or need a parent's consent, under the tool's own terms.</p>
   <div class="bar">
     <label for="q" class="note" style="flex-basis:100%">Search</label>
@@ -167,7 +171,7 @@ footer p{margin:6px 0;font-size:15px}
 </div></section>
 
 <footer class="band" id="about"><div class="wrap">
-  <div><h3 id="fschool">Komenskeho 288 AI hub</h3><p>Maintained by the school's teachers. Suggestions for new tools are welcome.</p></div>
+  <div><h3 id="fschool">Komenskeho 288 Digi Hub</h3><p>Maintained by the school's teachers. Suggestions for new tools are welcome.</p></div>
   <div><h3>Source</h3><p>Tool selection based on <a href="https://view.genially.com/63ec8abdc804dc0018561bbe">Generative AI in education</a>, curated by Arjana Blažić and Bart Verswijvel. Descriptions and status checks rewritten for our school.</p></div>
   <div><h3>Disclaimer</h3><p>Links go to outside websites. The school is not responsible for their content or terms. Read each tool's privacy policy before creating student accounts.</p></div>
 </div></footer>
@@ -269,28 +273,32 @@ const T=[
 ["Wayground (formerly Quizizz)","Quizzes","https://wayground.com","Builds quizzes and lessons with AI from a topic, file or video; works in class or as homework.","B","Teacher-led","ok","Free plan",1],
 ["Kahoot! AI","Quizzes","https://kahoot.com","Generates a Kahoot quiz from a topic, PDF or web page.","B","Teacher-led","ok","Free plan",1],
 ["Code.org AI lessons","Code","https://code.org","Free lessons that teach how AI works and how to use it responsibly.","S","","ok","Free",1],
-["Avachara", "Avatars", "https://avachara.com", "Simple cartoon avatar maker: build a character from ready-made parts (hair, eyes, clothes). No AI.", "B", "", "ok", "Free, no sign-up", 0],
-["ChatterPix Kids", "Avatars", "https://apps.apple.com/app/id734046126", "App that makes any photo talk: draw a mouth and record your voice. For younger children. No AI.", "S", "4+", "ok", "Free, iPad and iPhone app", 0]
+["Avachara", "Avatars", "https://avachara.com", "Simple cartoon avatar maker: build a character from ready-made parts (hair, eyes, clothes).", "B", "", "ok", "Free, no sign-up", 0, "apps"],
+["ChatterPix Kids", "Avatars", "https://apps.apple.com/app/id734046126", "App that makes any photo talk: draw a mouth and record your voice. For younger children.", "S", "4+", "ok", "Free, iPad and iPhone app", 0, "apps"]
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 T.sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));
-const cats=[...new Set(T.map(t=>t[1]))].sort((a,b)=>a.localeCompare(b,"en"));
+let tab="ai";
+const inTab=t=>(t[9]=="apps")==(tab=="apps");
+const catsOf=()=>[...new Set(T.filter(inTab).map(t=>t[1]))].sort((a,b)=>a.localeCompare(b,"en"));
+let cats=catsOf();
 const COL={"Avatars": ["#2f4f4f", "#fff"], "Chatbots": ["#911eb4", "#fff"], "AI tutors": ["#f032e6", "#fff"], "Teacher assistants": ["#dcbeff", "#111"], "Text": ["#000075", "#fff"], "Adaptations": ["#42d4f4", "#111"], "Images": ["#e6194b", "#fff"], "Video": ["#800000", "#fff"], "Lesson planning": ["#3cb44b", "#fff"], "Quizzes": ["#ffe119", "#111"], "Assessment": ["#9a6324", "#fff"], "Presentations": ["#469990", "#fff"], "Music & audio": ["#fabed4", "#111"], "Translation": ["#bfef45", "#111"], "Stories & games": ["#ffd8b1", "#111"], "3D & 360": ["#808000", "#fff"], "Code": ["#a9a9a9", "#111"], "For fun": ["#aaffc3", "#111"]};
 const hu=c=>{const k=COL[c]||["#777","#fff"];return `--c:${k[0]};--f:${k[1]}`};
 let sel=new Set(),sch=false;
 try{const v=JSON.parse(localStorage.getItem("aicat2")||"{}");(v.c||[]).forEach(c=>cats.includes(c)&&sel.add(c));sch=!!v.s}catch(e){}
 const save=()=>{try{localStorage.setItem("aicat2",JSON.stringify({c:[...sel],s:sch}))}catch(x){}};
-$("#nTools").textContent=T.length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
-function chips(){$("#chips").innerHTML=[["","All"],["__new","Built for schools"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==""?!sel.size&&!sch:v=="__new"?sch:sel.has(v)}"${cats.includes(v)?` style="${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
+$("#nTools").textContent=T.filter(t=>t[9]!="apps").length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
+function chips(){cats=catsOf();$("#chips").innerHTML=[["","All"],...(tab=="ai"?[["__new","Built for schools"]]:[]),...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==""?!sel.size&&!sch:v=="__new"?sch:sel.has(v)}"${cats.includes(v)?` style="${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
 function draw(){
   const q=$("#q").value.trim().toLowerCase(),w=$("#who").value;
-  const r=T.filter(t=>(!sel.size||sel.has(t[1]))&&(!sch||t[8])&&(!w||(w=="B"?t[4]=="B":t[4]==w||t[4]=="B"))&&(!q||t.join(" ").toLowerCase().includes(q)));
+  const r=T.filter(t=>inTab(t)&&(!sel.size||sel.has(t[1]))&&(!sch||t[8])&&(!w||(w=="B"?t[4]=="B":t[4]==w||t[4]=="B"))&&(!q||t.join(" ").toLowerCase().includes(q)));
   $("#count").textContent=r.length+(r.length==1?" tool":" tools");
   $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
   <div class="tags">${t[8]?`<span class="tag new">Built for schools</span>`:""}${t[4]!="S"?`<span class="tag t">Teachers</span>`:""}${t[4]!="T"?`<span class="tag s">Students</span>`:""}${t[5]?`<span class="tag">${esc(t[5])}</span>`:""}${t[6]=="ok"?(t[7]?`<span class="tag ok">${esc(t[7])}</span>`:""):`<span class="tag warn">${esc(t[7])}</span>`}</div>
   ${t[2]?`<a class="go" href="${esc(t[2])}" target="_blank" rel="noopener">Open ${esc(t[0])} ↗</a>`:""}</article>`).join("")||"<p>No tool matches. Try another word or category.</p>";
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;if(!c){sel.clear();sch=false}else if(c=="__new")sch=!sch;else sel.has(c)?sel.delete(c):sel.add(c);save();chips();draw()});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;sel.clear();sch=false;save();for(const x of $("#tabs").children)x.setAttribute("aria-pressed",x==b);chips();draw()});
 ["#q","#who"].forEach(s=>$(s).addEventListener("input",draw));
 chips();draw();
 }
