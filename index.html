@@ -254,12 +254,14 @@ const T=[
 ["Snorkl", "Hodnocení a zpětná vazba", "https://snorkl.app", "Žáci vysvětlují své řešení nahlas a na tabuli, AI jim dá zpětnou vazbu.", "B", "s učitelem", "ok", "Verze zdarma", 1],
 ["Wayground (dříve Quizizz)", "Kvízy", "https://wayground.com", "S pomocí AI vytvoří kvízy a lekce z tématu, souboru nebo videa, do hodiny i za domácí úkol.", "B", "s učitelem", "ok", "Verze zdarma", 1],
 ["Kahoot! AI", "Kvízy", "https://kahoot.com", "Vytvoří kvíz Kahoot z tématu, PDF nebo webové stránky.", "B", "s učitelem", "ok", "Verze zdarma", 1],
-["Code.org – lekce o AI", "Programování", "https://code.org", "Lekce zdarma o tom, jak AI funguje a jak ji používat zodpovědně.", "S", "", "ok", "Zdarma", 1]
+["Code.org – lekce o AI", "Programování", "https://code.org", "Lekce zdarma o tom, jak AI funguje a jak ji používat zodpovědně.", "S", "", "ok", "Zdarma", 1],
+["Avachara", "Avatary", "https://avachara.com", "Jednoduchý tvůrce kreslených avatarů: postavu složíte z hotových částí (vlasy, oči, oblečení). Bez AI.", "B", "", "ok", "Zdarma, bez registrace", 0],
+["ChatterPix Kids", "Avatary", "https://apps.apple.com/app/id734046126", "Aplikace, ve které promluví jakákoli fotka: nakreslíte pusu a nahrajete hlas. Pro mladší děti. Bez AI.", "S", "4+", "ok", "Zdarma, aplikace pro iPad a iPhone", 0]
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 T.sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));
 const cats=[...new Set(T.map(t=>t[1]))].sort((a,b)=>a.localeCompare(b,"cs"));
-const COL={"Chatboti": ["#911eb4", "#fff"], "AI tutoři": ["#f032e6", "#fff"], "Asistenti učitele": ["#dcbeff", "#111"], "Text": ["#000075", "#fff"], "Úpravy textů": ["#42d4f4", "#111"], "Obrázky": ["#e6194b", "#fff"], "Video": ["#800000", "#fff"], "Příprava hodin": ["#3cb44b", "#fff"], "Kvízy": ["#ffe119", "#111"], "Hodnocení a zpětná vazba": ["#9a6324", "#fff"], "Prezentace": ["#469990", "#fff"], "Hudba a zvuk": ["#fabed4", "#111"], "Překlady": ["#bfef45", "#111"], "Příběhy a hry": ["#ffd8b1", "#111"], "3D a 360°": ["#808000", "#fff"], "Programování": ["#a9a9a9", "#111"], "Pro zábavu": ["#aaffc3", "#111"]};
+const COL={"Avatary": ["#2f4f4f", "#fff"], "Chatboti": ["#911eb4", "#fff"], "AI tutoři": ["#f032e6", "#fff"], "Asistenti učitele": ["#dcbeff", "#111"], "Text": ["#000075", "#fff"], "Úpravy textů": ["#42d4f4", "#111"], "Obrázky": ["#e6194b", "#fff"], "Video": ["#800000", "#fff"], "Příprava hodin": ["#3cb44b", "#fff"], "Kvízy": ["#ffe119", "#111"], "Hodnocení a zpětná vazba": ["#9a6324", "#fff"], "Prezentace": ["#469990", "#fff"], "Hudba a zvuk": ["#fabed4", "#111"], "Překlady": ["#bfef45", "#111"], "Příběhy a hry": ["#ffd8b1", "#111"], "3D a 360°": ["#808000", "#fff"], "Programování": ["#a9a9a9", "#111"], "Pro zábavu": ["#aaffc3", "#111"]};
 const hu=c=>{const k=COL[c]||["#777","#fff"];return `--c:${k[0]};--f:${k[1]}`};
 let sel=new Set(),sch=false;
 try{const v=JSON.parse(localStorage.getItem("aicat-cs2")||"{}");(v.c||[]).forEach(c=>cats.includes(c)&&sel.add(c));sch=!!v.s}catch(e){}

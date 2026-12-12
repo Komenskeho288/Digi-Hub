@@ -268,12 +268,14 @@ const T=[
 ["Snorkl","Assessment","https://snorkl.app","Students explain their thinking out loud and on a whiteboard; AI gives feedback.","B","Teacher-led","ok","Free plan",1],
 ["Wayground (formerly Quizizz)","Quizzes","https://wayground.com","Builds quizzes and lessons with AI from a topic, file or video; works in class or as homework.","B","Teacher-led","ok","Free plan",1],
 ["Kahoot! AI","Quizzes","https://kahoot.com","Generates a Kahoot quiz from a topic, PDF or web page.","B","Teacher-led","ok","Free plan",1],
-["Code.org AI lessons","Code","https://code.org","Free lessons that teach how AI works and how to use it responsibly.","S","","ok","Free",1]
+["Code.org AI lessons","Code","https://code.org","Free lessons that teach how AI works and how to use it responsibly.","S","","ok","Free",1],
+["Avachara", "Avatars", "https://avachara.com", "Simple cartoon avatar maker: build a character from ready-made parts (hair, eyes, clothes). No AI.", "B", "", "ok", "Free, no sign-up", 0],
+["ChatterPix Kids", "Avatars", "https://apps.apple.com/app/id734046126", "App that makes any photo talk: draw a mouth and record your voice. For younger children. No AI.", "S", "4+", "ok", "Free, iPad and iPhone app", 0]
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 T.sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));
 const cats=[...new Set(T.map(t=>t[1]))].sort((a,b)=>a.localeCompare(b,"en"));
-const COL={"Chatbots": ["#911eb4", "#fff"], "AI tutors": ["#f032e6", "#fff"], "Teacher assistants": ["#dcbeff", "#111"], "Text": ["#000075", "#fff"], "Adaptations": ["#42d4f4", "#111"], "Images": ["#e6194b", "#fff"], "Video": ["#800000", "#fff"], "Lesson planning": ["#3cb44b", "#fff"], "Quizzes": ["#ffe119", "#111"], "Assessment": ["#9a6324", "#fff"], "Presentations": ["#469990", "#fff"], "Music & audio": ["#fabed4", "#111"], "Translation": ["#bfef45", "#111"], "Stories & games": ["#ffd8b1", "#111"], "3D & 360": ["#808000", "#fff"], "Code": ["#a9a9a9", "#111"], "For fun": ["#aaffc3", "#111"]};
+const COL={"Avatars": ["#2f4f4f", "#fff"], "Chatbots": ["#911eb4", "#fff"], "AI tutors": ["#f032e6", "#fff"], "Teacher assistants": ["#dcbeff", "#111"], "Text": ["#000075", "#fff"], "Adaptations": ["#42d4f4", "#111"], "Images": ["#e6194b", "#fff"], "Video": ["#800000", "#fff"], "Lesson planning": ["#3cb44b", "#fff"], "Quizzes": ["#ffe119", "#111"], "Assessment": ["#9a6324", "#fff"], "Presentations": ["#469990", "#fff"], "Music & audio": ["#fabed4", "#111"], "Translation": ["#bfef45", "#111"], "Stories & games": ["#ffd8b1", "#111"], "3D & 360": ["#808000", "#fff"], "Code": ["#a9a9a9", "#111"], "For fun": ["#aaffc3", "#111"]};
 const hu=c=>{const k=COL[c]||["#777","#fff"];return `--c:${k[0]};--f:${k[1]}`};
 let sel=new Set(),sch=false;
 try{const v=JSON.parse(localStorage.getItem("aicat2")||"{}");(v.c||[]).forEach(c=>cats.includes(c)&&sel.add(c));sch=!!v.s}catch(e){}
