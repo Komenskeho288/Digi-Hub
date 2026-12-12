@@ -46,7 +46,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chips button{font:700 15px "Nunito Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips button[style][aria-pressed=true]{background:hsl(var(--h) 60% 32%);border-color:hsl(var(--h) 60% 32%);color:#fff}
+.chips button[style][aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--f)}
 .count{color:var(--mute);font-size:15px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
@@ -60,10 +60,10 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .tag.new{background:var(--sun);color:var(--sunink)}
 .tag.ok{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
 .card a.go{font-weight:800;text-decoration:none}
-.cat{align-self:flex-start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:light-dark(hsl(var(--h) 75% 90%),hsl(var(--h) 35% 22%));color:light-dark(hsl(var(--h) 65% 26%),hsl(var(--h) 75% 80%))}
-.card{border-color:light-dark(hsl(var(--h) 50% 82%),hsl(var(--h) 25% 30%))}
-.chips button[data-c]:not([data-c=""]):not([data-c="__new"]){border-color:hsl(var(--h) 55% 60%)}
-.chips button i{display:inline-block;width:12px;height:12px;border-radius:50%;background:hsl(var(--h) 60% 50%);margin-right:7px;vertical-align:-1px}
+.cat{align-self:flex-start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--c);color:var(--f)}
+.card{border-color:var(--c);border-width:3px}
+.chips button[style]{border-color:var(--c)}
+.chips button i{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0003;margin-right:7px;vertical-align:-1px}
 .safe{background:var(--soft)}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:22px}
 .rules div{background:var(--card);border-radius:16px;padding:20px;border:2px solid var(--line)}
@@ -82,14 +82,14 @@ footer p{margin:6px 0;font-size:15px}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="6" width="30" height="22" rx="5" fill="currentColor"/><path d="M9 17h16M9 22h10" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#d7381f"/></svg><span id="school">ZŠ Komenského 288 · AI hub</span></a>
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="6" width="30" height="22" rx="5" fill="currentColor"/><path d="M9 17h16M9 22h10" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#d7381f"/></svg><span id="school">AI hub Komenského 288</span></a>
   <nav aria-label="Hlavní menu"><a href="#tools">Nástroje</a><a href="#safe">Bezpečně s AI</a><a href="#teachers">Pro učitele</a><a href="#about">O webu</a><a href="en.html" lang="en">English</a><a href="index.html" lang="cs">Česky</a></nav>
 </div></header>
 
 <section class="hero band" id="top"><div class="wrap">
   <div>
     <h1>AI nástroje pro učení a výuku</h1>
-    <p>Ověřený přehled nástrojů generativní umělé inteligence, se kterými mohou naši učitelé a žáci psát, kreslit, tvořit videa a hudbu, sestavovat kvízy a připravovat hodiny. U každého nástroje najdete, pro koho je, od kolika let a co je zdarma.</p>
+    <p>Ověřený přehled nástrojů generativní umělé inteligence, se kterými mohou učitelé a žáci psát, kreslit, tvořit videa a hudbu, sestavovat kvízy a připravovat hodiny.</p>
     <div class="stats"><div><b id="nTools">0</b><span>nástrojů</span></div><div><b id="nCats">0</b><span>kategorií</span></div><div><b id="nNew">0</b><span>přímo pro školy</span></div></div>
     <a class="cta" href="#tools">Najít nástroj</a>
   </div>
@@ -155,18 +155,18 @@ footer p{margin:6px 0;font-size:15px}
 
 <section class="band" id="teachers"><div class="wrap">
   <h2>Pro učitele: jak začít</h2>
-  <p class="lead">Nemusíte znát všechny nástroje. Začněte jedním na každou činnost a další přidávejte, až bude třída připravená.</p>
+  <p class="lead">Nemusíte znát všechny nástroje. Začněte jedním a další přidávejte, až budete vy i třída připravení.</p>
   <div class="steps">
-    <div><h3>Připravit</h3><p>Nechte si od MagicSchool, Brisk nebo Eduaide navrhnout přípravu hodiny a upravte ji pro svou třídu.</p></div>
-    <div><h3>Procvičit</h3><p>Vytvořte hodinu v Tiny, prostor v SchoolAI nebo sešit v NotebookLM s vlastními materiály, aby žáci procvičovali s AI, která se jich drží.</p></div>
+    <div><h3>Připravit</h3><p>Dejte si od MagicSchool, Brisk nebo Eduaide navrhnout přípravu hodiny a upravte ji pro svou třídu.</p></div>
+    <div><h3>Procvičit</h3><p>Vytvořte hodinu v Tiny, prostor v SchoolAI nebo sešit v NotebookLM s vlastními materiály, které AI poslouží jako zdroj. Žáci tak budou procvičovat jen to, co potřebujete.</p></div>
     <div><h3>Přizpůsobit</h3><p>Vložte text do Diffit a získáte verze pro různé úrovně čtení.</p></div>
-    <div><h3>Ověřit porozumění</h3><p>Udělejte z textu nebo videa kvíz v Quizgecko, Wayground nebo Kahoot a spusťte ho v hodině.</p></div>
+    <div><h3>Ověřit porozumění</h3><p>Udělejte z textu nebo videa kvíz v aplikacích Quizgecko, Wayground nebo Kahoot.</p></div>
     <div><h3>Tvořit</h3><p>Nechte žáky ilustrovat příběh v Adobe Firefly nebo Canvě a proberte, jak obrázky vznikly.</p></div>
   </div>
 </div></section>
 
 <footer class="band" id="about"><div class="wrap">
-  <div><h3 id="fschool">ZŠ Komenského 288 · AI hub</h3><p>Spravují učitelé školy. Tipy na další nástroje vítáme.</p></div>
+  <div><h3 id="fschool">AI hub Komenského 288</h3><p>Spravují učitelé školy. Tipy na další nástroje vítáme.</p></div>
   <div><h3>Zdroj</h3><p>Výběr nástrojů vychází z přehledu <a href="https://view.genially.com/63ec8abdc804dc0018561bbe">Generative AI in education</a> od Arjany Blažić a Barta Verswijvela. Popisy jsme pro naši školu napsali nově a ověřili.</p></div>
   <div><h3>Upozornění</h3><p>Odkazy vedou na weby třetích stran. Škola neodpovídá za jejich obsah ani podmínky. Před zakládáním účtů žákům si přečtěte zásady ochrany osobních údajů daného nástroje.</p></div>
 </div></footer>
@@ -256,19 +256,20 @@ const T=[
 ["Code.org – lekce o AI", "Programování", "https://code.org", "Lekce zdarma o tom, jak AI funguje a jak ji používat zodpovědně.", "S", "", "ok", "Zdarma", 1]
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const cats=[...new Set(T.map(t=>t[1]))];
-const HUE={"Chatboti": 265, "AI tutoři": 290, "Asistenti učitele": 325, "Text": 345, "Úpravy textů": 0, "Obrázky": 40, "Video": 55, "Příprava hodin": 95, "Kvízy": 130, "Hodnocení a zpětná vazba": 155, "Prezentace": 175, "Hudba a zvuk": 190, "Překlady": 205, "Příběhy a hry": 245, "3D a 360°": 310, "Programování": 160, "Pro zábavu": 75};
-const hu=c=>HUE[c]??200;
+T.sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));
+const cats=[...new Set(T.map(t=>t[1]))].sort((a,b)=>a.localeCompare(b,"cs"));
+const COL={"Chatboti": ["#911eb4", "#fff"], "AI tutoři": ["#f032e6", "#fff"], "Asistenti učitele": ["#dcbeff", "#111"], "Text": ["#000075", "#fff"], "Úpravy textů": ["#42d4f4", "#111"], "Obrázky": ["#e6194b", "#fff"], "Video": ["#800000", "#fff"], "Příprava hodin": ["#3cb44b", "#fff"], "Kvízy": ["#ffe119", "#111"], "Hodnocení a zpětná vazba": ["#9a6324", "#fff"], "Prezentace": ["#469990", "#fff"], "Hudba a zvuk": ["#fabed4", "#111"], "Překlady": ["#bfef45", "#111"], "Příběhy a hry": ["#ffd8b1", "#111"], "3D a 360°": ["#808000", "#fff"], "Programování": ["#a9a9a9", "#111"], "Pro zábavu": ["#aaffc3", "#111"]};
+const hu=c=>{const k=COL[c]||["#777","#fff"];return `--c:${k[0]};--f:${k[1]}`};
 let cat="";
 try{cat=localStorage.getItem("aicat-cs")||""}catch(e){}
 if(cat&&cat!="__new"&&!cats.includes(cat))cat="";
 $("#nTools").textContent=T.length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
-function chips(){$("#chips").innerHTML=[["","Vše"],["__new","Přímo pro školy"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==cat}"${cats.includes(v)?` style="--h:${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
+function chips(){$("#chips").innerHTML=[["","Vše"],["__new","Přímo pro školy"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==cat}"${cats.includes(v)?` style="${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
 function draw(){
   const q=$("#q").value.trim().toLowerCase(),w=$("#who").value;
   const r=T.filter(t=>(!cat||(cat=="__new"?t[8]:t[1]==cat))&&(!w||t[4]==w||t[4]=="B")&&(!q||t.join(" ").toLowerCase().includes(q)));
   $("#count").textContent=r.length+(r.length==1?" nástroj":r.length>1&&r.length<5?" nástroje":" nástrojů");
-  $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="--h:${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
+  $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
   <div class="tags">${t[8]?`<span class="tag new">Pro školy</span>`:""}${t[4]!="S"?`<span class="tag t">Učitelé</span>`:""}${t[4]!="T"?`<span class="tag s">Žáci</span>`:""}${t[5]?`<span class="tag">${esc(t[5])}</span>`:""}${t[6]=="ok"?(t[7]?`<span class="tag ok">${esc(t[7])}</span>`:""):`<span class="tag warn">${esc(t[7])}</span>`}</div>
   ${t[2]?`<a class="go" href="${esc(t[2])}" target="_blank" rel="noopener">Otevřít ${esc(t[0])} ↗</a>`:""}</article>`).join("")||"<p>Nic nenalezeno. Zkuste jiné slovo nebo kategorii.</p>";
 }

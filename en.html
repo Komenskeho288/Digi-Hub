@@ -46,7 +46,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chips button{font:700 15px "Nunito Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips button[style][aria-pressed=true]{background:hsl(var(--h) 60% 32%);border-color:hsl(var(--h) 60% 32%);color:#fff}
+.chips button[style][aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--f)}
 .count{color:var(--mute);font-size:15px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
@@ -60,10 +60,10 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .tag.new{background:var(--sun);color:var(--sunink)}
 .tag.ok{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
 .card a.go{font-weight:800;text-decoration:none}
-.cat{align-self:flex-start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:light-dark(hsl(var(--h) 75% 90%),hsl(var(--h) 35% 22%));color:light-dark(hsl(var(--h) 65% 26%),hsl(var(--h) 75% 80%))}
-.card{border-color:light-dark(hsl(var(--h) 50% 82%),hsl(var(--h) 25% 30%))}
-.chips button[data-c]:not([data-c=""]):not([data-c="__new"]){border-color:hsl(var(--h) 55% 60%)}
-.chips button i{display:inline-block;width:12px;height:12px;border-radius:50%;background:hsl(var(--h) 60% 50%);margin-right:7px;vertical-align:-1px}
+.cat{align-self:flex-start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--c);color:var(--f)}
+.card{border-color:var(--c);border-width:3px}
+.chips button[style]{border-color:var(--c)}
+.chips button i{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0003;margin-right:7px;vertical-align:-1px}
 .safe{background:var(--soft)}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:22px}
 .rules div{background:var(--card);border-radius:16px;padding:20px;border:2px solid var(--line)}
@@ -82,14 +82,14 @@ footer p{margin:6px 0;font-size:15px}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="6" width="30" height="22" rx="5" fill="currentColor"/><path d="M9 17h16M9 22h10" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#d7381f"/></svg><span id="school">ZŠ Komenského 288 · AI hub</span></a>
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="6" width="30" height="22" rx="5" fill="currentColor"/><path d="M9 17h16M9 22h10" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="9" r="5" fill="#d7381f"/></svg><span id="school">Komenskeho 288 AI hub</span></a>
   <nav aria-label="Main"><a href="#tools">Tools</a><a href="#safe">Using AI safely</a><a href="#teachers">For teachers</a><a href="#about">About</a><a href="index.html" lang="cs">Česky</a></nav>
 </div></header>
 
 <section class="hero band" id="top"><div class="wrap">
   <div>
     <h1>AI tools for learning and teaching</h1>
-    <p>A checked list of generative AI tools our teachers and students can use to write, draw, make videos and music, build quizzes and plan lessons. Each tool says who it suits, how old students must be and what is free.</p>
+    <p>A checked list of generative AI tools teachers and students can use to write, draw, make videos and music, build quizzes and plan lessons.</p>
     <div class="stats"><div><b id="nTools">0</b><span>tools listed</span></div><div><b id="nCats">0</b><span>categories</span></div><div><b id="nNew">0</b><span>built for schools</span></div></div>
     <a class="cta" href="#tools">Find a tool</a>
   </div>
@@ -155,18 +155,18 @@ footer p{margin:6px 0;font-size:15px}
 
 <section class="band" id="teachers"><div class="wrap">
   <h2>For teachers: a good first week</h2>
-  <p class="lead">You do not need to learn every tool. Start with one per task and add more when your class is ready.</p>
+  <p class="lead">You do not need to know every tool. Start with one and add more when you and your class are ready.</p>
   <div class="steps">
     <div><h3>Plan</h3><p>Try MagicSchool, Brisk or Eduaide to draft a lesson plan, then edit it to fit your class.</p></div>
-    <div><h3>Tutor</h3><p>Set up a SchoolAI Space or a NotebookLM notebook with your own materials so students practise with an AI that sticks to them.</p></div>
+    <div><h3>Tutor</h3><p>Create a lesson in Tiny, a Space in SchoolAI or a notebook in NotebookLM with your own materials as the AI's source. Students then practise exactly what you need.</p></div>
     <div><h3>Adapt</h3><p>Paste a text into Diffit to get versions at several reading levels for mixed classes.</p></div>
-    <div><h3>Check understanding</h3><p>Turn a text or video into a quiz with Quizgecko or Curipod and run it in class.</p></div>
+    <div><h3>Check understanding</h3><p>Turn a text or video into a quiz in Quizgecko, Wayground or Kahoot.</p></div>
     <div><h3>Create</h3><p>Let students illustrate a story with Adobe Firefly or Canva and discuss how the pictures were made.</p></div>
   </div>
 </div></section>
 
 <footer class="band" id="about"><div class="wrap">
-  <div><h3 id="fschool">ZŠ Komenského 288 · AI hub</h3><p>Maintained by the school's teachers. Suggestions for new tools are welcome.</p></div>
+  <div><h3 id="fschool">Komenskeho 288 AI hub</h3><p>Maintained by the school's teachers. Suggestions for new tools are welcome.</p></div>
   <div><h3>Source</h3><p>Tool selection based on <a href="https://view.genially.com/63ec8abdc804dc0018561bbe">Generative AI in education</a>, curated by Arjana Blažić and Bart Verswijvel. Descriptions and status checks rewritten for our school.</p></div>
   <div><h3>Disclaimer</h3><p>Links go to outside websites. The school is not responsible for their content or terms. Read each tool's privacy policy before creating student accounts.</p></div>
 </div></footer>
@@ -270,19 +270,20 @@ const T=[
 ["Code.org AI lessons","Code","https://code.org","Free lessons that teach how AI works and how to use it responsibly.","S","","ok","Free",1]
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const cats=[...new Set(T.map(t=>t[1]))];
-const HUE={"Chatbots":265,"AI tutors":290,"Teacher assistants":325,"Text":345,"Adaptations":0,"Images":40,"Video":55,"Lesson planning":95,"Quizzes":130,"Assessment":155,"Presentations":175,"Music & audio":190,"Translation":205,"Stories & games":245,"3D & 360":310,"Code":160,"For fun":75};
-const hu=c=>HUE[c]??200;
+T.sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));
+const cats=[...new Set(T.map(t=>t[1]))].sort((a,b)=>a.localeCompare(b,"en"));
+const COL={"Chatbots": ["#911eb4", "#fff"], "AI tutors": ["#f032e6", "#fff"], "Teacher assistants": ["#dcbeff", "#111"], "Text": ["#000075", "#fff"], "Adaptations": ["#42d4f4", "#111"], "Images": ["#e6194b", "#fff"], "Video": ["#800000", "#fff"], "Lesson planning": ["#3cb44b", "#fff"], "Quizzes": ["#ffe119", "#111"], "Assessment": ["#9a6324", "#fff"], "Presentations": ["#469990", "#fff"], "Music & audio": ["#fabed4", "#111"], "Translation": ["#bfef45", "#111"], "Stories & games": ["#ffd8b1", "#111"], "3D & 360": ["#808000", "#fff"], "Code": ["#a9a9a9", "#111"], "For fun": ["#aaffc3", "#111"]};
+const hu=c=>{const k=COL[c]||["#777","#fff"];return `--c:${k[0]};--f:${k[1]}`};
 let cat="";
 try{cat=localStorage.getItem("aicat")||""}catch(e){}
 if(cat&&cat!="__new"&&!cats.includes(cat))cat="";
 $("#nTools").textContent=T.length;$("#nCats").textContent=cats.length;$("#nNew").textContent=T.filter(t=>t[8]).length;
-function chips(){$("#chips").innerHTML=[["","All"],["__new","Built for schools"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==cat}"${cats.includes(v)?` style="--h:${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
+function chips(){$("#chips").innerHTML=[["","All"],["__new","Built for schools"],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v==cat}"${cats.includes(v)?` style="${hu(v)}"`:""}>${cats.includes(v)?"<i></i>":""}${esc(l)}</button>`).join("")}
 function draw(){
   const q=$("#q").value.trim().toLowerCase(),w=$("#who").value;
   const r=T.filter(t=>(!cat||(cat=="__new"?t[8]:t[1]==cat))&&(!w||t[4]==w||t[4]=="B")&&(!q||t.join(" ").toLowerCase().includes(q)));
   $("#count").textContent=r.length+(r.length==1?" tool":" tools");
-  $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="--h:${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
+  $("#grid").innerHTML=r.map(t=>`<article class="card ${t[6]}" style="${hu(t[1])}"><span class="cat">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>${esc(t[3])}</p>
   <div class="tags">${t[8]?`<span class="tag new">Built for schools</span>`:""}${t[4]!="S"?`<span class="tag t">Teachers</span>`:""}${t[4]!="T"?`<span class="tag s">Students</span>`:""}${t[5]?`<span class="tag">${esc(t[5])}</span>`:""}${t[6]=="ok"?(t[7]?`<span class="tag ok">${esc(t[7])}</span>`:""):`<span class="tag warn">${esc(t[7])}</span>`}</div>
   ${t[2]?`<a class="go" href="${esc(t[2])}" target="_blank" rel="noopener">Open ${esc(t[0])} ↗</a>`:""}</article>`).join("")||"<p>No tool matches. Try another word or category.</p>";
 }
