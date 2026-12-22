@@ -1,6 +1,6 @@
 # Digi Hub Komenského 288
 
-A searchable list of AI tools for teaching and learning, with age limits, free plans and safety rules.
+A searchable list of AI tools and handy non-AI apps for teaching and learning, with age limits, free plans, language and sign-up tags, and safety rules. Czech version: index.html, English: en.html.
 
 Live site: https://komenskeho288.github.io/Digi-Hub/
 
